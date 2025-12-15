@@ -15,6 +15,8 @@ This mod adds fun little interactive behaviors to certain items and blocks while
 
 ### Resource Pack Support
 <img width="351" height="459" alt="template image" src="https://github.com/user-attachments/assets/32b0b8b4-2bf5-4e81-a216-224ed16c393f" />
+
+
 Preview Image of the files required to support it!
 
 A Sculk Sensor Template
