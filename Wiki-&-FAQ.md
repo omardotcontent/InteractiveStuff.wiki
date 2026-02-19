@@ -1,4 +1,4 @@
-THIS IS AN OUTDATED A NEW ONE WILL BE IN PROGRESS
+THIS IS AN OUTDATED WIKI A NEW ONE WILL BE IN PROGRESS
 ## InteractiveStuff Wiki & FAQ
 Some Questions answered here and Info
 This mod adds fun little interactive behaviors to certain items and blocks while you're holding them. It’s all about giving your first-person gameplay that extra bit of immersion and personality.  
