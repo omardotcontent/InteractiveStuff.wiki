@@ -1,4 +1,4 @@
-# VynAPI – InteractiveStuff Wiki
+# Vyn – InteractiveStuff Wiki
 
 **InteractiveStuff** is a client-side Fabric mod for Minecraft 1.21.1+ that adds immersive, interactive behaviors to items and blocks in first-person view — think animated held items, reactive note blocks, sculk sensors, lanterns, and much more. First-person mode is strongly recommended for the best experience.
 
