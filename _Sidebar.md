@@ -22,3 +22,6 @@
 ### ⚙️ Scripting
 
 - [Global Functions & Statements](Global-Functions-&-Statements)
+
+### 📃 Built-in Library
+- [Physics Library](physics-lib)
