@@ -49,3 +49,11 @@ end
 | [`debugText`](Global-Functions#debugtexttext) | Display debug text on screen |
 | [`getDelta`](Global-Functions#getdelta) | Get normalized frame delta time |
 | [`wait`](Global-Functions#wait-ticks-do--end) | Execute code after a tick delay |
+
+---
+
+## Script Libraries
+
+| Library | Description |
+|---------|-------------|
+| [`Physics Engine`](Physics-Engine) | Spring-based item sway reacting to movement, camera, and wind |
