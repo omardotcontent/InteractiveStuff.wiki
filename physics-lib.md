@@ -5,7 +5,7 @@ InteractiveStuff ships with a built-in **Physics Engine** script library written
 Import it in any script with:
 
 ```
-importScript("interactivestuff", "physics_engine")
+importScript("interactivestuff:interactive_resourcepack","physics_lib")
 ```
 
 ---
