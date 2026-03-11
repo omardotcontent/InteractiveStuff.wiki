@@ -57,7 +57,7 @@ make item player.getMainHandItem()
 item.rotateY(90 * getDelta())
 
 ~ Smooth translation using delta
-make speed 0.05
+make speed = 0.05
 item.translateY(speed * getDelta())
 ```
 
@@ -96,6 +96,98 @@ wait 10 do
         debugText("1 second")
         wait 20 do
             debugText("2 seconds")
+        end
+    end
+end
+```
+
+---
+
+## Events
+
+Events are special tasks that Vyn calls automatically when something happens in the game. Define them in your script using `task` and Vyn will invoke them at the right time.
+
+---
+
+### `onTick`
+Called every game tick (20 times per second). Use this for logic that needs to run on a fixed tick schedule rather than every render frame.
+
+```
+task onTick do
+    debugText("XP Level: " + player.getExperienceLevel())
+end
+```
+
+---
+
+### `onSwingHand`
+Called when the player swings their hand (left-click attack or animation trigger).
+
+```
+task onSwingHand do
+    player.playSound("minecraft:entity.player.attack.weak", 0.5, 1.2)
+end
+```
+
+```
+task onSwingHand do
+    debugText("Swung! Holding: " + player.getMainHandItem().getName())
+end
+```
+
+---
+
+### `onPlaySound takes sound`
+Called when the game plays a sound. Receives the [`Sound`](Sound) that is about to play, allowing you to react to or inspect it.
+- **Parameters:**
+  - `sound` — [`Sound`](Sound) — The sound being played
+
+```
+task onPlaySound takes sound do
+    debugText("Sound: " + sound.getName())
+end
+```
+
+```
+~ React to a specific sound playing
+task onPlaySound takes sound do
+    check sound.getName() == "minecraft:block.note_block.harp" do
+        player.playSound("minecraft:block.note_block.bell", sound.getVolume(), sound.getPitch())
+    end
+end
+```
+
+---
+
+### `onItemUpdate takes itemRendered`
+Called every render frame for each item being rendered. This is the primary event for applying visual transforms, physics, color changes, and model overrides to held items.
+- **Parameters:**
+  - `itemRendered` — [`ItemModel`](ItemModel) — The item currently being rendered
+
+> Always guard with `player.getGamemode() != "spectator"` to avoid running logic while spectating.
+
+```
+task onItemUpdate takes itemRendered do
+    check player.getGamemode() != "spectator" do
+        check itemRendered.getName() == "minecraft:diamond_sword" do
+            itemRendered.setColor(100, 180, 255)
+        end
+    end
+end
+```
+
+```
+~ Physics-based sway on a specific item
+importScript("interactivestuff:interactive_resourcepack", "physics_lib")
+
+task onItemUpdate takes itemRendered do
+    check !modLoader.isModLoaded("holdmyitems") do
+        check player.getGamemode() != "spectator" do
+            check itemRendered.getName() == "minecraft:stick" do
+                runPhysicsEngine(0.01, 0.15, -1.0, 0.3, 0.5, 1.0, 45, 0.1)
+                itemRendered.setPivot(0.0, -0.01, 0.0)
+                itemRendered.rotate(angleX, 0, angleZ)
+            end
         end
     end
 end
