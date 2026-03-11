@@ -40,79 +40,111 @@ Returns `0` early (no-op) if called more than once in the same tick, or if the f
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `stiffness` | `Double` | How strongly the item springs back to its resting position. Higher = snappier return. Recommended range: `0.1` – `0.5` |
-| `damping` | `Double` | How quickly oscillation dies out. Higher = less bouncy. Recommended range: `0.3` – `0.8` |
-| `moveRes` | `Double` | How strongly player movement acceleration affects the angles. Higher = more sway when walking/running. Recommended range: `1.0` – `5.0` |
-| `lookRes` | `Double` | How strongly camera rotation affects the angles. Higher = more tilt when turning. Recommended range: `0.5` – `3.0` |
-| `vertRes` | `Double` | How strongly vertical movement (jumping/falling) affects the X angle. Recommended range: `1.0` – `4.0` |
-| `inertial` | `Double` | Global inertia multiplier. Scales both wind forces and movement/look impulses. Higher = heavier, more sluggish feel. Recommended range: `0.5` – `2.0` |
-| `maxAngle` | `Double` | Maximum angle clamp in degrees. The simulation will not exceed this in either direction. Recommended range: `5.0` – `20.0` |
-| `windMult` | `Double` | Wind effect strength. Set to `0` to disable wind entirely. Recommended range: `0` – `100` |
+| `stiffness` | `Double` | How strongly the item springs back to its resting position. Higher = snappier return. Typical range: `0.01` – `0.05` |
+| `damping` | `Double` | How quickly oscillation dies out. Higher = less bouncy. Typical range: `0.1` – `0.5` |
+| `moveRes` | `Double` | How strongly player movement acceleration affects the angles. Use a **negative value** to invert the sway direction. Typical range: `-1.0` – `3.0` |
+| `lookRes` | `Double` | How strongly camera rotation affects the angles. Higher = more tilt when turning. Typical range: `0.3` – `0.36` |
+| `vertRes` | `Double` | How strongly vertical movement (jumping/falling) affects the X angle. Typical range: `0.45` – `0.5` |
+| `inertial` | `Double` | Global inertia multiplier. Scales both wind forces and movement/look impulses. Higher = heavier, more sluggish feel. Typical range: `0.8` – `1.0` |
+| `maxAngle` | `Double` | Maximum angle clamp in degrees. The simulation will not exceed this in either direction. Typical range: `15` – `60` |
+| `windMult` | `Double` | Wind effect strength. Set to `0` to disable wind entirely. Typical range: `0` – `0.1` |
 
 ---
 
 ## Usage Example
 
-### Basic sway
+### Basic plant sway (flowers, grasses)
 
 ```
-importScript("interactivestuff", "physics_engine")
+importScript("interactivestuff:interactive_resourcepack", "physics_lib")
 
-~ Run the simulation each frame
-runPhysicsEngine(0.2, 0.5, 2.0, 1.0, 1.5, 1.0, 15.0, 50)
+task onItemUpdate takes itemRendered do
+    check !modLoader.isModLoaded("holdmyitems") do
+        runPhysicsEngine(0.01, 0.15, -1.0, 0.3, 0.5, 1.0, 45, 0.1)
 
-~ Apply the resulting angles to the held item
-make item player.getMainHandItem()
-item.rotateX(angleX)
-item.rotateZ(angleZ)
-```
-
----
-
-### Heavy, sluggish weapon feel
-
-```
-importScript("interactivestuff", "physics_engine")
-
-runPhysicsEngine(0.1, 0.4, 3.0, 1.5, 2.0, 1.8, 20.0, 30)
-
-make item player.getMainHandItem()
-item.rotateX(angleX)
-item.rotateZ(angleZ)
+        itemRendered.setPivot(0.0, -0.01, 0.0)
+        itemRendered.rotate(angleX, 0, angleZ)
+    end
+end
 ```
 
 ---
 
-### Lightweight item, minimal sway, no wind
+### Stiff shrub (azalea, flowering azalea)
 
 ```
-importScript("interactivestuff", "physics_engine")
+importScript("interactivestuff:interactive_resourcepack", "physics_lib")
 
-runPhysicsEngine(0.4, 0.7, 1.0, 0.5, 0.8, 0.6, 8.0, 0)
+task onItemUpdate takes itemRendered do
+    check !modLoader.isModLoaded("holdmyitems") do
+        ~ Stiffer, more damped — less floppy than a flower
+        runPhysicsEngine(0.05, 0.5, -1.0, 0.3, 0.5, 1.0, 15, 0.1)
 
-make item player.getMainHandItem()
-item.rotateX(angleX)
-item.rotateZ(angleZ)
+        itemRendered.setPivot(0.005, 0.21, 0.12)
+        itemRendered.rotate(angleX, 0, angleZ)
+    end
+end
 ```
 
 ---
 
-### Combined with other transforms
+### Item with separate handle and body (basket-style)
+
+Uses `select()` and `setParent()` to apply different physics multipliers to different parts of the same model.
 
 ```
-importScript("interactivestuff", "physics_engine")
+importScript("interactivestuff:interactive_resourcepack", "physics_lib")
 
-runPhysicsEngine(0.25, 0.55, 2.5, 1.2, 1.5, 1.0, 12.0, 40)
+task onItemUpdate takes itemRendered do
+    check !modLoader.isModLoaded("holdmyitems") do
+        runPhysicsEngine(0.01, 0.1, 3.0, 0.36, 0.45, 0.8, 60, 0)
 
-make item player.getMainHandItem()
+        ~ Handle swings with full physics
+        make handle = itemRendered.copy()
+        handle.select(27, 43)
+        handle.setPivot(0, 0.3, 0)
+        handle.rotate(angleX, 0, -angleZ)
 
-~ Physics sway
-item.rotateX(angleX)
-item.rotateZ(angleZ)
+        ~ Body follows but at 25% intensity
+        itemRendered.setParent(handle)
+        itemRendered.select(0, 27)
+        itemRendered.setPivot(0, 0.15, 0)
+        itemRendered.rotate(angleX * 0.25, 0, -angleZ * 0.25)
+    end
+end
+```
 
-~ Additional idle bob
-make bob item.smooth(0, 0.03, 0.05 * getDelta())
-item.translateY(bob)
+---
+
+### Plant with dynamic shear (organic stretch effect)
+
+Adds squash-and-stretch on top of rotation — scales with how much the item is swaying.
+
+```
+importScript("interactivestuff:interactive_resourcepack", "physics_lib")
+
+task onItemUpdate takes itemRendered do
+    check !modLoader.isModLoaded("holdmyitems") do
+        runPhysicsEngine(0.01, 0.15, -1.0, 0.3, 0.5, 1.0, 45, 0.1)
+
+        itemRendered.setPivot(0.005, 0.21, 0.12)
+        itemRendered.rotate(angleX, 0, angleZ)
+
+        ~ Stretch more the further it's swinging
+        make motionSq = angleX * angleX + angleZ * angleZ
+        make dynamicScale = 1.0 + motionSq * 0.0005
+        check dynamicScale > 1.2 do make dynamicScale = 1.2 end
+
+        make shearXY = angleZ * 0.006 * dynamicScale
+        make shearXZ = (angleX * 0.006 + angleZ * 0.006 * 0.35) * dynamicScale
+        make shearYX = angleX * 0.003 * dynamicScale
+        make shearYZ = angleZ * 0.003 * dynamicScale
+        make shearZX = angleZ * 0.0066 * dynamicScale
+        make shearZY = angleX * 0.0072 * dynamicScale
+
+        itemRendered.shear(shearXY, shearXZ, shearYX, shearYZ, shearZX, shearZY)
+    end
+end
 ```
 
 ---
@@ -121,14 +153,17 @@ item.translateY(bob)
 
 | Goal | Adjust |
 |------|--------|
-| Snappier return to rest | Increase `stiffness` |
-| Less bouncy / more stable | Increase `damping` |
-| More sway when walking | Increase `moveRes` |
-| More tilt when turning | Increase `lookRes` |
-| Stronger jump/fall reaction | Increase `vertRes` |
-| Heavier, more inertial feel | Increase `inertial` |
-| Limit maximum lean angle | Decrease `maxAngle` |
+| Snappier return to rest | Increase `stiffness` (e.g. `0.05`) |
+| Less bouncy / more stable | Increase `damping` (e.g. `0.5`) |
+| More sway when walking | Increase `moveRes` (e.g. `3.0`) |
+| Invert sway direction | Use negative `moveRes` (e.g. `-1.0`) |
+| More tilt when turning | Increase `lookRes` (e.g. `0.36`) |
+| Stronger jump/fall reaction | Increase `vertRes` (e.g. `0.5`) |
+| Heavier, more inertial feel | Keep `inertial` at `1.0` |
+| Limit maximum lean angle | Decrease `maxAngle` (e.g. `15`) |
+| Wide, dramatic sway | Increase `maxAngle` (e.g. `60`) |
 | Remove wind drift | Set `windMult` to `0` |
+| Subtle wind | Set `windMult` to `0.1` |
 
 ---
 
