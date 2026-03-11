@@ -1,4 +1,4 @@
-## 📖 VynAPI Docs
+## 📖 InteractiveStuff Docs
 
 **[Home](Home)**
 
