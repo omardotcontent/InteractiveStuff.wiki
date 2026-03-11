@@ -50,6 +50,14 @@ end
 | [`getDelta`](Global-Functions#getdelta) | Get normalized frame delta time |
 | [`wait`](Global-Functions#wait-ticks-do--end) | Execute code after a tick delay |
 
+## Events
+
+| Name | Description |
+|------|-------------|
+| [`onTick`](Global-Functions-&-Statements#ontick) | Called every game tick |
+| [`onSwingHand`](Global-Functions-&-Statements#onswinghand) | Called when the player swings their hand |
+| [`onPlaySound`](Global-Functions-&-Statements#onplaysound-takes-sound) | Called when the game plays a sound |
+| [`onItemUpdate`](Global-Functions-&-Statements#onitemupdate-takes-itemrendered) | Called every render frame for each item being rendered |
 ---
 
 ## Script Libraries
