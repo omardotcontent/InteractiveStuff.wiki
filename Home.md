@@ -56,4 +56,4 @@ end
 
 | Library | Description |
 |---------|-------------|
-| [`Physics Engine`](Physics-Engine) | Spring-based item sway reacting to movement, camera, and wind |
+| [`Physics Engine`](physics-lib) | Spring-based item sway reacting to movement, camera, and wind |
