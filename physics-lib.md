@@ -173,3 +173,6 @@ end
 - The engine **resets automatically** if a large frame spike is detected (delta > 5.0), preventing the item from flying off-screen after a freeze.
 - `angleX` and `angleZ` are **global variables** — they persist between frames and are updated in-place each call.
 - Only one physics simulation can run per script. If you need independent physics on multiple items (e.g. a parent and overlay), apply the same `angleX`/`angleZ` to both.
+
+## Credits
+- [Fresh Flowers and Plants](https://github.com/iamcyberia/fresh-flowers-and-plants) 
