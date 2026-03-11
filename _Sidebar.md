@@ -20,4 +20,4 @@
 
 ### ⚙️ Scripting
 
-- [Global Functions & Statements](Global-Functions)
+- [Global Functions & Statements](Global-Functions-&-Statements)
