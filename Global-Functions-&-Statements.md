@@ -159,6 +159,29 @@ end
 
 ---
 
+### `onKeyPress takes keyInput`
+Called when the player presses a key. Receives the key code as an integer, allowing you to react to specific key inputs.
+- **Parameters:**
+  - `keyInput` — `Integer` — The key code of the pressed key
+
+```
+~ Log any key press
+task onKeyPress takes keyInput do
+    debugText("Key pressed: " + keyInput)
+end
+```
+
+```
+~ React to a specific key (e.g. key code 69 = E, the default "pick block" / use key)
+task onKeyPress takes keyInput do
+    check keyInput == 69 do
+        player.playSound("minecraft:ui.button.click", 1.0, 1.0)
+    end
+end
+```
+
+---
+
 ### `onItemUpdate takes itemRendered`
 Called every render frame for each item being rendered. This is the primary event for applying visual transforms, physics, color changes, and model overrides to held items.
 - **Parameters:**
