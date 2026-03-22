@@ -58,6 +58,7 @@ end
 | [`onSwingHand`](Global-Functions-&-Statements#onswinghand) | Called when the player swings their hand |
 | [`onPlaySound`](Global-Functions-&-Statements#onplaysound-takes-sound) | Called when the game plays a sound |
 | [`onItemUpdate`](Global-Functions-&-Statements#onitemupdate-takes-itemrendered) | Called every render frame for each item being rendered |
+| [`onKeyPress`](Global-Functions-&-Statements#onkeypress-takes-keyinput) | Called when a key is pressed |
 ---
 
 ## Script Libraries
