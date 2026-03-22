@@ -17,6 +17,7 @@ Scripts interact with the game through **VynTypes** — objects that represent i
 - To add Pack IDs add before `file/pack file name` for functions!
 - ALWAYS keep the interactiveStuff resource pack before any other resource pack at the bottom if it's using IS's scripts
 - It's not a First person animation MOD it's an 1ST Person Item Interaction Mod which currently supports Punchy!
+---
 
 ```
 ~ Basic example: tint the held item based on the block you're standing on
