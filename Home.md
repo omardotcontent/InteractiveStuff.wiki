@@ -13,7 +13,7 @@ Starting in **0.7**, InteractiveStuff introduces **Vyn** — a built-in scriptin
 
 Scripts interact with the game through **VynTypes** — objects that represent in-game data like the player, blocks, sounds, and more. Each type exposes a set of **VynFunctions** you can call in your scripts. Vyn uses `make` to declare variables, `check` for conditionals, `cycle` for loops, and `task` for functions.
 
-```
+```rust
 ~ Basic example: tint the held item based on the block you're standing on
 make block player.getSteppingBlock()
 make item player.getMainHandItem()
