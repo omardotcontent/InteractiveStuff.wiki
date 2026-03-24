@@ -14,7 +14,7 @@ Creates a new Sound object.
   - `pitch` — `Double`
   - `position` — [`Position`](Position)
 
-```
+```rust
 make pos new Position(0, 64, 0)
 make snd new Sound("minecraft:block.note_block.harp", 1.0, 1.0, pos)
 player.playSound(snd)
@@ -60,7 +60,7 @@ Sets the world position.
 - **Parameters:**
   - `position` — [`Position`](Position)
 
-```
+```rust
 make pos new Position(0, 64, 0)
 make snd new Sound("minecraft:entity.player.levelup", 1.0, 1.0, pos)
 
@@ -76,7 +76,7 @@ player.playSound(snd)
 Returns a string representation of this sound.
 - **Returns:** `String` — e.g. `"Sound{name=minecraft:entity.player.levelup, volume=1.0, pitch=1.0, position=Position{x=0, y=64, z=0}}"`
 
-```
+```rust
 make pos new Position(0, 64, 0)
 make snd new Sound("minecraft:ambient.cave", 0.8, 1.0, pos)
 say snd.toString()
