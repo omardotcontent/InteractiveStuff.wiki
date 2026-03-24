@@ -36,14 +36,18 @@ end
 
 ### `debugText(text)`
 Displays a debug string on screen. Only works when **Resource Pack Debug Mode** is enabled in the mod config (see [`InteractiveStuffConfig`](InteractiveStuffConfig)).
-**Recommended to use it inside onTick event!**
+
+**Recommended to use it inside the onTick event!**
+
 - **Parameters:**
   - `text` — `String` — The text to display
 
 ```
-debugText("Player health: " + player.getHealth())
-debugText("Biome: " + player.getWorld().getBiomeAt(player.getPosition()))
-debugText("Velocity Y: " + player.getVelocityY())
+task onTick do
+   debugText("Player health: " + player.getHealth())
+   debugText("Biome: " + player.getWorld().getBiomeAt(player.getPosition()))
+   debugText("Velocity Y: " + player.getVelocityY())
+end
 ```
 
 ---
