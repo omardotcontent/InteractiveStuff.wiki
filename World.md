@@ -14,7 +14,7 @@ Returns the block at the given world coordinates.
   - `x`, `y`, `z` — `Integer`
 - **Returns:** [`Block`](Block)
 
-```lua
+```rust
 make world player.getWorld()
 make block world.getBlock(0, 64, 0)
 say block.getName()
@@ -40,7 +40,7 @@ Returns the time of day in ticks (0–24000).
 Returns the total world time elapsed in ticks (ever-increasing).
 - **Returns:** `Long`
 
-```lua
+```rust
 make world player.getWorld()
 say world.getDimension()
 
@@ -103,7 +103,7 @@ Returns the water color at the given position.
   - `position` — [`Position`](Position)
 - **Returns:** `Integer` — Packed ARGB color
 
-```lua
+```rust
 make world player.getWorld()
 make pos player.getPosition()
 
@@ -131,7 +131,7 @@ Returns the distance between two [`Position`](Position) objects.
 Returns a string summary of the world state.
 - **Returns:** `String` — e.g. `"World{dimension=minecraft:overworld, isDay=true, timeOfDay=6000, time=142300}"`
 
-```lua
+```rust
 make world player.getWorld()
 make pos1 player.getPosition()
 make pos2 new Position(0, 64, 0)
