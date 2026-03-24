@@ -44,9 +44,9 @@ Displays a debug string on screen. Only works when **Resource Pack Debug Mode** 
 
 ```
 task onTick do
-   debugText("Player health: " + player.getHealth())
-   debugText("Biome: " + player.getWorld().getBiomeAt(player.getPosition()))
-   debugText("Velocity Y: " + player.getVelocityY())
+    debugText("Player health: " + player.getHealth())
+    debugText("Biome: " + player.getWorld().getBiomeAt(player.getPosition()))
+    debugText("Velocity Y: " + player.getVelocityY())
 end
 ```
 
