@@ -36,6 +36,7 @@ end
 
 ### `debugText(text)`
 Displays a debug string on screen. Only works when **Resource Pack Debug Mode** is enabled in the mod config (see [`InteractiveStuffConfig`](InteractiveStuffConfig)).
+**Recommended to use it inside onTick event!**
 - **Parameters:**
   - `text` — `String` — The text to display
 
