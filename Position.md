@@ -11,7 +11,7 @@ Creates a new Position with the given coordinates.
 - **Parameters:**
   - `x`, `y`, `z` — `Integer`
 
-```
+```rust
 make pos new Position(100, 64, -200)
 say pos.toString()
 ~ Output: "Position{x=100, y=64, z=-200}"
@@ -48,7 +48,7 @@ Sets the Z coordinate.
 - **Parameters:**
   - `z` — `Integer`
 
-```
+```rust
 make pos player.getPosition()
 say pos.getX()
 say pos.getY()
@@ -70,7 +70,7 @@ Returns the distance to a position given as raw coordinates.
   - `x`, `y`, `z` — `Integer`
 - **Returns:** `Long`
 
-```
+```rust
 make playerPos player.getPosition()
 make spawnPos new Position(0, 64, 0)
 make dist playerPos.getDistanceTo(spawnPos)
