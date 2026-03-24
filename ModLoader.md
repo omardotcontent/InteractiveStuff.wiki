@@ -36,9 +36,9 @@ end
 
 ### `getRawGameVersion()`
 Returns the raw Minecraft game version string.
-- **Returns:** `String` — e.g. `"1.21.4"`
+- **Returns:** `String` — e.g. `"1.21.10"`
 
 ```rust
 say modLoader.getRawGameVersion()
-~ Output: "1.21.4"
+~ Output: "1.21.10"
 ```
