@@ -4,7 +4,7 @@ InteractiveStuff ships with a built-in **Physics Engine** script library written
 
 Import it in any script with:
 
-```
+```rust
 importScript("interactivestuff:interactive_resourcepack","physics_lib")
 ```
 
@@ -55,7 +55,7 @@ Returns `0` early (no-op) if called more than once in the same tick, or if the f
 
 ### Basic plant sway (flowers, grasses)
 
-```
+```rust
 importScript("interactivestuff:interactive_resourcepack", "physics_lib")
 
 task onItemUpdate takes itemRendered do
@@ -72,7 +72,7 @@ end
 
 ### Stiff shrub (azalea, flowering azalea)
 
-```
+```rust
 importScript("interactivestuff:interactive_resourcepack", "physics_lib")
 
 task onItemUpdate takes itemRendered do
@@ -92,7 +92,7 @@ end
 
 Uses `select()` and `setParent()` to apply different physics multipliers to different parts of the same model.
 
-```
+```rust
 importScript("interactivestuff:interactive_resourcepack", "physics_lib")
 
 task onItemUpdate takes itemRendered do
@@ -120,7 +120,7 @@ end
 
 Adds squash-and-stretch on top of rotation — scales with how much the item is swaying.
 
-```
+```rust
 importScript("interactivestuff:interactive_resourcepack", "physics_lib")
 
 task onItemUpdate takes itemRendered do
