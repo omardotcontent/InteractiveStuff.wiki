@@ -11,7 +11,7 @@ Creates a new ItemModel from an item ID and registers it for rendering.
 - **Parameters:**
   - `itemId` — `String` — The item's namespaced ID (e.g. `"minecraft:diamond_sword"`)
 
-```
+```rust
 make sword new ItemModel("minecraft:diamond_sword")
 ```
 
@@ -25,7 +25,7 @@ make sword new ItemModel("minecraft:diamond_sword")
 Returns the registry name of the item.
 - **Returns:** `String`
 
-```
+```rust
 make item player.getMainHandItem()
 say item.getName()
 ```
@@ -58,7 +58,7 @@ Returns the maximum stack size.
 Returns the bobbing animation time of the item.
 - **Returns:** `Integer`
 
-```
+```rust
 make item player.getMainHandItem()
 check item.isDamaged() do
     say "Item is damaged!"
@@ -98,7 +98,7 @@ Returns whether the item is being rendered in first person.
 Returns the name of the current display context.
 - **Returns:** `String` — e.g. `"FIRST_PERSON_RIGHT_HAND"`
 
-```
+```rust
 make item player.getMainHandItem()
 check item.isFirstPerson() do
     item.translate(0, 0.1, 0)
@@ -114,7 +114,7 @@ Sets the `minecraft:item_model` data component.
 - **Parameters:**
   - `model` — `String` — The model ID to apply
 
-```
+```rust
 make item player.getMainHandItem()
 item.setItemModel("mypack:custom_sword")
 ```
@@ -155,7 +155,7 @@ Removes a data component by key.
 - **Parameters:**
   - `key` — `String`
 
-```
+```rust
 make item player.getMainHandItem()
 check item.hasDataComponent("minecraft:custom_name") do
     say item.getDataComponent("minecraft:custom_name")
@@ -204,7 +204,7 @@ Sets a selection/quad override color.
 - **Parameters:**
   - `color` — `Integer` — ARGB color value
 
-```
+```rust
 make item player.getMainHandItem()
 item.setColor(255, 80, 0)
 item.setOpacity(0.8)
@@ -226,7 +226,7 @@ Same as `setQuads`, but also enables exclusive mode (only selected quads are ren
 - **Parameters:**
   - `quadStart`, `quadEnd` — `Integer`
 
-```
+```rust
 make item player.getMainHandItem()
 ~ Only render quads 0 through 3
 item.select(0, 3)
@@ -274,7 +274,7 @@ Applies a shear transformation using the six shear components.
 Sets the pivot point for rotation and scale (default is `0.5, 0.5, 0.5`).
 - **Parameters:** `x`, `y`, `z` — `Double`
 
-```
+```rust
 make item player.getMainHandItem()
 
 ~ Smooth floating animation
@@ -308,7 +308,7 @@ Removes the parent reference from this model.
 Returns whether this model currently has a parent.
 - **Returns:** `Boolean`
 
-```
+```rust
 make base player.getMainHandItem()
 make overlay base.copy()
 
@@ -336,7 +336,7 @@ Returns a framerate-independent interpolated value between `current` and `target
 Creates a copy of this model with the same item stack and display context, and registers it for rendering.
 - **Returns:** [`ItemModel`](ItemModel)
 
-```
+```rust
 ~ Smooth bob animation using delta time
 make item player.getMainHandItem()
 make bobY item.smooth(0, 0.05, 0.08 * getDelta())
