@@ -10,7 +10,7 @@ Represents a block in the world. Provides information about its state, position,
 Returns the item/block name as a string.
 - **Returns:** `String` — e.g. `"minecraft:stone"`, `"minecraft:grass_block"`
 
-```
+```rust
 make block player.getSteppingBlock()
 say block.getName()
 ~ Output: "minecraft:stone"
@@ -24,7 +24,7 @@ Checks whether the block has a tag matching the given string (case-insensitive, 
   - `tagID` — `String` — The tag ID to search for (e.g. `"minecraft:logs"`)
 - **Returns:** `Boolean`
 
-```
+```rust
 make block player.getSteppingBlock()
 check block.hasBlockTag("minecraft:logs") do
     say "Standing on a log!"
@@ -37,7 +37,7 @@ end
 Returns the block's world position.
 - **Returns:** [`Position`](Position)
 
-```
+```rust
 make block player.getSteppingBlock()
 make pos block.getPosition()
 say pos.toString()
@@ -49,7 +49,7 @@ say pos.toString()
 Returns the block light level at this block's position (0–15).
 - **Returns:** `Integer`
 
-```
+```rust
 make block player.getSteppingBlock()
 say block.getBlockLightLevel()
 ```
@@ -60,7 +60,7 @@ say block.getBlockLightLevel()
 Returns the sky light level at this block's position (0–15).
 - **Returns:** `Integer`
 
-```
+```rust
 make block player.getSteppingBlock()
 say block.getSkyLightLevel()
 ```
@@ -71,7 +71,7 @@ say block.getSkyLightLevel()
 Returns the note block instrument sound ID associated with this block.
 - **Returns:** `String` — e.g. `"block.note_block.harp"`
 
-```
+```rust
 make block player.getSteppingBlock()
 say block.getInstrument()
 ```
@@ -102,7 +102,7 @@ Returns whether this block is opaque.
 Returns whether this block is both opaque and a full cube.
 - **Returns:** `Boolean`
 
-```
+```rust
 make block player.getSteppingBlock()
 check block.isSolid() do
     say "Solid block"
@@ -121,7 +121,7 @@ end
 Returns the full block state as a string, including block properties.
 - **Returns:** `String` — e.g. `"Block{minecraft:oak_log, axis=y}"`
 
-```
+```rust
 make block player.getSteppingBlock()
 say block.toString()
 ```
