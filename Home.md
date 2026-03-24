@@ -13,11 +13,6 @@ Starting in **0.7**, InteractiveStuff introduces **Vyn** — a built-in scriptin
 
 Scripts interact with the game through **VynTypes** — objects that represent in-game data like the player, blocks, sounds, and more. Each type exposes a set of **VynFunctions** you can call in your scripts. Vyn uses `make` to declare variables, `check` for conditionals, `cycle` for loops, and `task` for functions.
 
-## Notes to take care off
-- To add Pack IDs add before `file/pack file name` for functions!
-- ALWAYS keep the interactiveStuff resource pack at the bottom before using other resource packs if it's using IS's importable Scripts
-- It's not a First person animation Mod it's an First-Person Item Interactions Mod!
-
 ```
 ~ Basic example: tint the held item based on the block you're standing on
 make block player.getSteppingBlock()
@@ -26,6 +21,11 @@ check block.hasBlockTag("minecraft:logs") do
     item.setColor(139, 90, 43)
 end
 ```
+
+## Notes to take care off
+- To add Pack IDs add before `file/pack file name` for functions!
+- ALWAYS keep the interactiveStuff resource pack at the bottom before using other resource packs if it's using IS's importable Scripts
+- It's not a First person animation Mod it's an First-Person Item Interactions Mod!
 
 ---
 
