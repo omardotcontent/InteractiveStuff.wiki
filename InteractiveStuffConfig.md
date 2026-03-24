@@ -10,7 +10,7 @@ Provides read access to the current configuration values of the InteractiveStuff
 Returns whether resource pack debug mode is currently enabled.
 - **Returns:** `Boolean`
 
-```
+```rust
 check config.isResourcePackDebugModeEnabled() do
     debugText("Debug mode is ON")
 end
@@ -34,7 +34,7 @@ Returns whether the sculk sensor feature is enabled.
 Returns the cooldown duration (in ticks) between hits.
 - **Returns:** `Integer` — 20 ticks = 1 second
 
-```
+```rust
 say config.getHitCooldownTicks()
 ~ Output: 10  (= 0.5 seconds)
 ```
@@ -75,7 +75,7 @@ Returns whether resource pack matrix editing is enabled.
 Returns whether resource pack color changing is enabled.
 - **Returns:** `Boolean`
 
-```
+```rust
 ~ Guard all matrix/color logic behind config checks
 check config.isResourcePackMatrixEditingEnabled() do
     item.translate(0, 0.1, 0)
