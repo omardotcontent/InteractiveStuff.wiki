@@ -12,7 +12,7 @@ Represents the local player. Provides access to position, health, held items, mo
 Returns the block the player is currently standing on.
 - **Returns:** [`Block`](Block)
 
-```
+```rust
 make block player.getSteppingBlock()
 say block.getName()
 ```
@@ -25,7 +25,7 @@ Returns all non-air blocks within a cubic radius around the player.
   - `blockRadius` — `Integer` — Radius in blocks
 - **Returns:** `List<Block>`
 
-```
+```rust
 make blocks player.getNearbyBlocks(3)
 say size(blocks)
 ```
@@ -36,7 +36,7 @@ say size(blocks)
 Returns the block the player is currently looking at, or `null` if not targeting a block.
 - **Returns:** [`Block`](Block)
 
-```
+```rust
 make target player.getTargetBlock()
 check target != null do
     say target.getName()
@@ -49,7 +49,7 @@ end
 Returns the current world the player is in.
 - **Returns:** [`World`](World)
 
-```
+```rust
 make world player.getWorld()
 say world.getDimension()
 ```
@@ -62,7 +62,7 @@ say world.getDimension()
 Returns the player's current block position.
 - **Returns:** [`Position`](Position)
 
-```
+```rust
 make pos player.getPosition()
 say pos.toString()
 ```
@@ -81,7 +81,7 @@ Returns the player's vertical velocity. Returns `0.0` during standard gravity fa
 Returns the player's velocity along their local left/right axis (relative to yaw).
 - **Returns:** `Double`
 
-```
+```rust
 debugText("vX: " + player.getVelocityX())
 debugText("vY: " + player.getVelocityY())
 debugText("vZ: " + player.getVelocityZ())
@@ -97,7 +97,7 @@ Returns the rate of change of the camera's pitch (vertical look speed).
 Returns the rate of change of the camera's yaw (horizontal look speed).
 - **Returns:** `Float`
 
-```
+```rust
 make item player.getMainHandItem()
 item.rotateX(player.getCameraPitchVelocity() * 2)
 item.rotateY(player.getCameraYawVelocity() * 2)
@@ -117,7 +117,7 @@ Returns the Y coordinate of the player's eye position.
 Returns the Z coordinate of the player's eye position.
 - **Returns:** `Double`
 
-```
+```rust
 debugText("Eye: " + player.getEyePosX() + ", " + player.getEyePosY() + ", " + player.getEyePosZ())
 ```
 
@@ -127,7 +127,7 @@ debugText("Eye: " + player.getEyePosX() + ", " + player.getEyePosY() + ", " + pl
 Returns the player's current head yaw (horizontal rotation in degrees).
 - **Returns:** `Double`
 
-```
+```rust
 debugText("Head yaw: " + player.getHeadYaw())
 ```
 
@@ -187,7 +187,7 @@ Returns the jump strength of the player's current mount.
 Returns the player's current gamemode as a string.
 - **Returns:** `String` — e.g. `"survival"`, `"creative"`
 
-```
+```rust
 debugText("HP: " + player.getHealth())
 debugText("Food: " + player.getFoodLevel())
 debugText("XP Level: " + player.getExperienceLevel())
@@ -200,7 +200,7 @@ debugText("Gamemode: " + player.getGamemode())
 Returns the player's current total armor value.
 - **Returns:** `Integer`
 
-```
+```rust
 debugText("Armor: " + player.getArmor())
 ```
 
@@ -214,7 +214,7 @@ Returns how many ticks the player has been using their current item.
 Returns how many ticks remain before the player finishes using their current item.
 - **Returns:** `Integer`
 
-```
+```rust
 debugText("Use time: " + player.getItemUseTime())
 debugText("Use time left: " + player.getItemUseTimeLeft())
 ```
@@ -235,7 +235,7 @@ Returns the player's current absorption (bonus health) amount.
 Returns the player's maximum absorption amount.
 - **Returns:** `Float`
 
-```
+```rust
 debugText("Absorption: " + player.getAbsorptionAmount() + " / " + player.getMaxAbsorption())
 ```
 
@@ -249,7 +249,7 @@ Returns the number of arrows currently stuck in the player.
 Returns the number of bee stingers currently stuck in the player.
 - **Returns:** `Integer`
 
-```
+```rust
 debugText("Arrows: " + player.getStuckArrowCount())
 debugText("Stingers: " + player.getStingerCount())
 ```
@@ -264,7 +264,7 @@ Returns the player's scale factor (used for size-affecting effects).
 Returns the player's current scale.
 - **Returns:** `Float`
 
-```
+```rust
 debugText("Scale: " + player.getScale())
 ```
 
@@ -288,7 +288,7 @@ Returns the item in the player's off hand.
 Returns the item currently being used to block (e.g. a shield being held up).
 - **Returns:** [`ItemModel`](ItemModel)
 
-```
+```rust
 make blocking player.getBlockingItem()
 check blocking != null do
     debugText("Blocking with: " + blocking.getName())
@@ -301,7 +301,7 @@ end
 Returns the item considered the player's active weapon.
 - **Returns:** [`ItemModel`](ItemModel)
 
-```
+```rust
 debugText("Weapon: " + player.getWeaponItem().getName())
 ```
 
@@ -311,7 +311,7 @@ debugText("Weapon: " + player.getWeaponItem().getName())
 Returns the item that would be picked when using pick-block (middle-click).
 - **Returns:** [`ItemModel`](ItemModel)
 
-```
+```rust
 debugText("Pick block item: " + player.getPickBlockItem().getName())
 ```
 
@@ -335,7 +335,7 @@ Returns whether the player is holding an item with the given ID in either hand.
   - `itemId` — `String`
 - **Returns:** `Boolean`
 
-```
+```rust
 check player.isHoldingItem("minecraft:diamond_sword") do
     make item player.getMainHandItem()
     item.setColor(100, 180, 255)
@@ -414,7 +414,7 @@ Returns whether the player is colliding with a block horizontally.
 Returns whether auto-jump is enabled.
 - **Returns:** `Boolean`
 
-```
+```rust
 make item player.getMainHandItem()
 check player.isSprinting() do
     item.translate(0, 0, -0.05)
@@ -435,7 +435,7 @@ end
 Returns whether the player is currently in first-person perspective.
 - **Returns:** `Boolean`
 
-```
+```rust
 check player.isFirstPerson() do
     make item player.getMainHandItem()
     item.translateY(-0.05)
@@ -564,7 +564,7 @@ Returns whether the player should swim when in fluids.
 Returns whether the player has no drag applied (no velocity dampening from fluids or air).
 - **Returns:** `Boolean`
 
-```
+```rust
 make item player.getMainHandItem()
 check player.isOnFire() do
     item.setColor(255, 80, 0)
@@ -607,7 +607,7 @@ Plays a [`Sound`](Sound) object at a specific world position.
   - `position` — [`Position`](Position)
   - `sound` — [`Sound`](Sound)
 
-```
+```rust
 ~ Play a simple sound on the player
 player.playSound("minecraft:entity.experience_orb.pickup", 1.0, 1.0)
 
